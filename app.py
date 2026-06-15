@@ -10,6 +10,9 @@ import numpy as np
 from ultralytics import YOLO
 from datetime import datetime, timedelta
 from functools import wraps
+from dotenv import load_dotenv
+
+load_dotenv()  # baca file .env otomatis
 
 # ── YOLO STREAMING STATE ──────────────────────────────────────────────────
 _yolo_model   = None
@@ -181,7 +184,9 @@ def check_register_rate(ip):
     return len(timestamps) < REGISTER_LIMIT, len(timestamps)
 
 app = Flask(__name__)
-app.secret_key = os.environ.get('SECRET_KEY', 'afebb84fc2ce976382ada0c4a786a53d9597c6c2bb1b0307d0e8f38df62880fa')
+app.secret_key = os.environ.get('SECRET_KEY')
+if not app.secret_key:
+    raise RuntimeError('SECRET_KEY tidak ditemukan! Pastikan file .env sudah ada.')
 app.permanent_session_lifetime = timedelta(hours=8)
 CORS(app, supports_credentials=True, origins=['http://localhost', 'http://127.0.0.1'])
 
@@ -297,6 +302,7 @@ def login():
             print(f"\n── Admin Session ────────────────────────────────", flush=True)
             alog(user['username'], 'Login Success')
         else:
+            print(f"\n── User Session ─────────────────────────────────", flush=True)
             clog(user['username'], 'User', 'Login Success')
         return jsonify({
             'success': True,
@@ -357,6 +363,7 @@ def me():
                 print(f"\n── Admin Session ────────────────────────────────", flush=True)
                 alog(user['username'], 'Login Success (Session Restored)')
             else:
+                print(f"\n── User Session ─────────────────────────────────", flush=True)
                 clog(user['username'], 'User', 'Login Success (Session Restored)')
         return jsonify({'success': True, 'user': user})
     finally:

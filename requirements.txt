@@ -1,5 +1,17 @@
+# Web Framework
 flask>=3.0.0
 flask-cors>=4.0.0
+
+# Database
 mysql-connector-python>=8.3.0
+
+# Auth & Security
 bcrypt>=4.1.0
+
+# Environment
 python-dotenv>=1.0.0
+
+# Computer Vision & AI
+ultralytics>=8.0.0
+opencv-python>=4.9.0
+numpy>=1.26.0
