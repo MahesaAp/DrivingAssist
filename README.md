@@ -1,6 +1,6 @@
 # 🚗 DrivingAssist — Sistem Monitoring Jarak Objek Berbasis YOLOv8
 
-Aplikasi web untuk mendeteksi jarak objek/orang di depan kendaraan secara real-time menggunakan kamera dan model YOLOv8. Dibangun sebagai proyek PBL (Project Based Learning).
+Aplikasi web untuk mendeteksi jarak objek/orang di depan kendaraan secara real-time menggunakan kamera dan model YOLOv8. Dibangun sebagai proyek PBL (Project Based Learning) Semester 4 — D3 Teknik Informatika, Politeknik Batam.
 
 ---
 
@@ -25,12 +25,27 @@ Aplikasi web untuk mendeteksi jarak objek/orang di depan kendaraan secara real-t
 
 ---
 
+## 🚀 Fitur
+
+- ✅ Login & Register dengan role (Admin / User)
+- ✅ Real-time object detection via webcam (YOLOv8)
+- ✅ Estimasi jarak: **Danger** < 1m | **Attention** 1–2m | **Safe** > 2m
+- ✅ Peringatan suara otomatis (beep) saat status Attention / Danger
+- ✅ Alert log otomatis tersimpan ke database
+- ✅ Dashboard admin (statistik user, sesi, alert)
+- ✅ Halaman profil & monitoring history per user
+- ✅ Rate limiting pada register endpoint (maks. 3x/IP/60 detik)
+- ✅ Session management dengan Flask (aktif 8 jam)
+- ✅ Password di-hash dengan bcrypt
+
+---
+
 ## ⚙️ Cara Setup
 
 ### 1. Clone repo
 ```bash
-git clone https://github.com/MahesaAp/DrivingAssist-PBL.git
-cd DrivingAssist-PBL
+git clone https://github.com/MahesaAp/DrivingAssist.git
+cd DrivingAssist
 ```
 
 ### 2. Setup environment Python
@@ -85,27 +100,15 @@ python app.py
 
 ---
 
-## 🚀 Fitur
-
-- ✅ Login & Register dengan role (Admin / User)
-- ✅ Real-time object detection via webcam (YOLOv8)
-- ✅ Estimasi jarak: **Danger** < 1m | **Attention** 1–2m | **Safe** > 2m
-- ✅ Alert log otomatis tersimpan ke database
-- ✅ Dashboard admin (statistik user, sesi, alert)
-- ✅ Halaman profil & monitoring history per user
-- ✅ Rate limiting pada register endpoint
-
----
-
 ## 📁 Struktur File
 
 ```
-DrivingAssist-PBL/
+DrivingAssist/
 ├── admin/
-│   └── dashboard.php       # Dashboard khusus admin
-├── app.py                  # Flask backend utama
-├── config.php              # Konfigurasi & helper PHP
-├── dashboard.php           # Dashboard user
+│   └── dashboard.php         # Dashboard khusus admin
+├── app.py                    # Flask backend utama
+├── config.php                # Konfigurasi & helper PHP
+├── dashboard.php             # Dashboard user (monitoring)
 ├── login.php
 ├── logout.php
 ├── register.php
@@ -124,9 +127,20 @@ DrivingAssist-PBL/
 - File model `yolov8n.pt` **tidak di-commit** (download manual)
 - Password di-hash menggunakan **bcrypt**
 - Session dikelola oleh Flask dengan secret key dari `.env`
+- Register dibatasi maksimal 3 percobaan per IP per 60 detik
 
 ---
 
 ## 👥 Tim
 
-Proyek PBL — Politeknik / Universitas
+| Nama | NIM | Program Studi |
+|---|---|---|
+| Mahesa Anggata Putra | 3312411119 | D3 Teknik Informatika — Politeknik Batam |
+
+**Dosen Pembimbing:** Cyntia Lasmi Andesti, S.Kom., M.Kom
+
+---
+
+## 📄 Lisensi
+
+Proyek ini dikembangkan untuk keperluan akademik (PBL Semester 4). Model YOLOv8 menggunakan lisensi [AGPL-3.0](https://github.com/ultralytics/ultralytics/blob/main/LICENSE) dari Ultralytics.
