@@ -1,4 +1,4 @@
-# 🚗 DrivingAssist — Sistem Monitoring Jarak Objek Berbasis YOLOv8
+#  DrivingAssist — Sistem Monitoring Jarak Objek Berbasis YOLOv8
 
 Aplikasi web untuk mendeteksi jarak objek/orang di depan kendaraan secara real-time menggunakan kamera dan model YOLOv8. Dibangun sebagai proyek PBL (Project Based Learning) Semester 4 — D3 Teknik Informatika, Politeknik Batam.
 
