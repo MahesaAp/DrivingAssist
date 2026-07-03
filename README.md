@@ -21,7 +21,7 @@ Aplikasi web untuk mendeteksi jarak objek/orang di depan kendaraan secara real-t
 - **Frontend**: PHP (login, dashboard, profil, admin)
 - **Backend**: Python Flask (REST API, session, YOLO stream)
 - **Database**: MySQL
-- **AI Model**: YOLOv8n untuk deteksi person + estimasi jarak
+- **AI Model**: YOLOv8n untuk deteksi objek + estimasi jarak
 
 ---
 
